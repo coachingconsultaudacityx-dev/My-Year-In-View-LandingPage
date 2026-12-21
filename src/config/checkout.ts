@@ -18,7 +18,7 @@ export const PRODUCT_IDENTITY = {
   positioning: 'A Premier Hub for Radical Total Life Transformation.',
   priceDisplay: '$5',
   priceLabel: 'JUST $5',
-  coverImage: '/assets/aistudio/file_00000000c67881f481925067d204ff57_eb391ced.png',
-  showcaseImage: '/assets/aistudio/file_000000005cbc81f487666d7028b8696f_fd714d2e.png',
+  coverImage: `${import.meta.env.BASE_URL}assets/aistudio/file_00000000c67881f481925067d204ff57_eb391ced.png`,
+  showcaseImage: `${import.meta.env.BASE_URL}assets/aistudio/file_000000005cbc81f487666d7028b8696f_fd714d2e.png`,
   contactEmail: 'coachingconsult.audacityx@gmail.com',
 } as const;

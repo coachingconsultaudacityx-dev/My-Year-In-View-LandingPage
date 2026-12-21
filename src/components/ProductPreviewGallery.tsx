@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Eye, Maximize2, X } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, Eye, Maximize2, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PRODUCT_IDENTITY } from '../config/checkout';
 import { INTERIOR_PAGE_PREVIEWS, type InteriorPagePreview } from '../data/logbookData';
@@ -94,10 +94,14 @@ export function ProductPreviewGallery() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [selectedPreview, setSelectedPreview] = useState<InteriorPagePreview | null>(null);
   const [showOfficialShowcaseModal, setShowOfficialShowcaseModal] = useState(false);
+  const [showcaseModalImageError, setShowcaseModalImageError] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
   useEffect(() => {
     if (!selectedPreview && !showOfficialShowcaseModal) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setSelectedPreview(null);
@@ -105,7 +109,10 @@ export function ProductPreviewGallery() {
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [selectedPreview, showOfficialShowcaseModal]);
 
   const scrollToSlide = (index: number) => {
@@ -116,14 +123,35 @@ export function ProductPreviewGallery() {
     const cards = container.querySelectorAll<HTMLElement>('[data-preview-card]');
     const targetCard = cards[clamped];
     if (targetCard) {
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      container.scrollTo({
+        left: targetCard.offsetLeft - container.offsetLeft,
+        behavior: 'smooth',
+      });
     }
+  };
+
+  const handleCarouselScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const cards = container.querySelectorAll<HTMLElement>('[data-preview-card]');
+    if (!cards.length) return;
+    const scrollLeft = container.scrollLeft;
+    let closestIdx = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    cards.forEach((card, idx) => {
+      const distance = Math.abs(card.offsetLeft - container.offsetLeft - scrollLeft);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIdx = idx;
+      }
+    });
+    setActiveSlideIndex(closestIdx);
   };
 
   return (
     <section
       id="inside-preview"
-      className="py-16 sm:py-24 bg-white border-b border-[#E4D7F0]/60"
+      className="scroll-mt-16 py-16 sm:py-24 bg-white border-b border-[#E4D7F0]/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -196,15 +224,15 @@ export function ProductPreviewGallery() {
         {/* Horizontal Swipeable Carousel */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth"
+          onScroll={handleCarouselScroll}
+          className="relative flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth"
         >
-          {INTERIOR_PAGE_PREVIEWS.map((preview, idx) => (
+          {INTERIOR_PAGE_PREVIEWS.map((preview) => (
             <motion.article
               key={preview.id}
               data-preview-card
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
-              onViewportEnter={() => setActiveSlideIndex(idx)}
               className="snap-start shrink-0 w-[86%] sm:w-[46%] lg:w-[32%] bg-[#FAF8FC] rounded-2xl border border-[#E4D7F0] p-4 sm:p-5 flex flex-col justify-between"
             >
               <div>
@@ -328,12 +356,25 @@ export function ProductPreviewGallery() {
               </button>
             </div>
 
-            <img
-              src={PRODUCT_IDENTITY.showcaseImage}
-              alt="Official MY YEAR IN VIEW LOGBOOK showcase featuring My Goals, Monthly Planning, Weekly Planning, Gratitude & Reflection, and My Little Wins"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto rounded-xl border border-[#E4D7F0]"
-            />
+            {!showcaseModalImageError ? (
+              <img
+                src={PRODUCT_IDENTITY.showcaseImage}
+                alt="Official MY YEAR IN VIEW LOGBOOK showcase featuring My Goals, Monthly Planning, Weekly Planning, Gratitude & Reflection, and My Little Wins"
+                referrerPolicy="no-referrer"
+                onError={() => setShowcaseModalImageError(true)}
+                className="w-full h-auto rounded-xl border border-[#E4D7F0]"
+              />
+            ) : (
+              <div className="aspect-[4/5] bg-[#F4EEF9] rounded-xl border border-[#E4D7F0] flex flex-col items-center justify-center p-8 text-center">
+                <BookOpen className="w-12 h-12 text-[#4A0E78] mb-3" />
+                <p className="font-editorial text-xl font-bold text-[#4A0E78]">
+                  {PRODUCT_IDENTITY.name}
+                </p>
+                <p className="text-sm text-[#534A63] mt-2">
+                  The showcase preview image could not be loaded.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       )}

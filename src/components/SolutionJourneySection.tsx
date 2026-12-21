@@ -13,7 +13,7 @@ export function SolutionJourneySection() {
   return (
     <section
       id="solution-journey"
-      className="py-16 sm:py-24 bg-[#FAF8FC] border-b border-[#E4D7F0]/60"
+      className="scroll-mt-16 py-16 sm:py-24 bg-[#FAF8FC] border-b border-[#E4D7F0]/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Solution Intro + Showcase Image */}

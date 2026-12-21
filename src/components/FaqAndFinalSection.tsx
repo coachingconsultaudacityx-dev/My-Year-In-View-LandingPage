@@ -10,7 +10,7 @@ export function FaqAndFinalSection() {
   return (
     <>
       {/* PART 14: CUSTOMER QUESTIONS (FAQ ACCORDION) */}
-      <section id="faq" className="py-16 sm:py-24 bg-[#FAF8FC] border-b border-[#E4D7F0]">
+      <section id="faq" className="scroll-mt-16 py-16 sm:py-24 bg-[#FAF8FC] border-b border-[#E4D7F0]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-bold tracking-widest uppercase text-[#4A0E78] mb-3">
@@ -37,7 +37,7 @@ export function FaqAndFinalSection() {
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left hover:bg-[#FAF8FC] transition-colors min-h-[56px] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#4A0E78]"
+                    className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left hover:bg-[#FAF8FC] transition-colors min-h-[56px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#4A0E78]"
                   >
                     <span className="text-sm sm:text-base font-bold text-[#1C1726]">
                       {item.question}

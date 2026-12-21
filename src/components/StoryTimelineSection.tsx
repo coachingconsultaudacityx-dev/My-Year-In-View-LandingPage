@@ -31,7 +31,7 @@ export function StoryTimelineSection() {
     <section
       id="the-story"
       ref={sectionRef}
-      className="py-16 sm:py-24 bg-white border-b border-[#E4D7F0]/60"
+      className="scroll-mt-16 py-16 sm:py-24 bg-white border-b border-[#E4D7F0]/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
