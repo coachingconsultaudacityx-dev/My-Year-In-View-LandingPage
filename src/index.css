@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-royal: #4A0E78;
+  --color-royal-deep: #360859;
+  --color-royal-soft: #642198;
+  --color-lavender: #F4EEF9;
+  --color-lavender-border: #E4D7F0;
+  --color-gold: #E8A817;
+  --color-gold-bright: #F4BD33;
+  --color-charcoal: #1C1726;
+  --color-charcoal-muted: #534A63;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom utility for subtle stationery paper grid texture */
+.stationery-grid {
+  background-image:
+    linear-gradient(to right, rgba(74, 14, 120, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 14, 120, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}

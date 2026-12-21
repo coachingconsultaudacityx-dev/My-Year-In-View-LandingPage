@@ -1,0 +1,6 @@
+{
+  "name": "MY YEAR IN VIEW LOGBOOK — AUDACITYX COACHING CONSULT",
+  "description": "A little space to plan your days, keep track of your goals, and remember how far you've come.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
